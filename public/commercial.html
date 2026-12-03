@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Espace commercial · QJB Immersion</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./api.js"></script>
+  <script defer src="./commercial.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logos"><img class="immersion-logo" src="./logo-immersion.svg" alt="Immersion"><span class="logo-divider"></span><img class="ensam-logo" src="./logo-arts-et-metiers.png" alt="Arts et Métiers"></div>
+    <nav class="commercial-nav">
+      <a class="nav-btn nav-calc" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+      <a class="nav-btn" href="./index.html">Retour au site</a>
+      <button class="nav-btn" id="logoutButton" type="button">Se déconnecter</button>
+    </nav>
+  </header>
+  <main><div class="panel">
+    <p class="eyebrow">Espace commercial</p>
+    <div id="list" hidden>
+      <h1 style="font-size:2rem">Réponses des clients</h1>
+      <p class="section-sub">Demandes enregistrées par les clients dans leurs espaces projets.</p>
+      <div class="table-wrap">
+        <table class="client-list" aria-label="Questionnaires des clients">
+          <thead><tr><th scope="col">Statut</th><th scope="col">Client</th><th scope="col">Organisation</th><th scope="col">Projet</th><th scope="col">Date et heure</th><th scope="col">Questionnaire</th><th scope="col">Résultats</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="detail" hidden>
+      <a class="btn btn-light" href="./commercial.html">Retour aux réponses</a>
+      <h1 id="projectTitle" style="font-size:2rem"></h1><p id="identity" class="section-sub"></p>
+      <h2>Réponses du client</h2><section id="answers"></section>
+      <section id="savedReviewPanel" hidden>
+        <section class="extra-section"><h2>Résultats enregistrés</h2><div id="reviewSummary"></div></section>
+      </section>
+      <form id="review" hidden>
+        <section class="extra-section"><h2>Bilan des équipements</h2>
+          <div class="table-wrap"><table><thead><tr><th>Équipement</th><th>Question n°</th><th>Décision</th></tr></thead><tbody id="equipment"></tbody></table></div>
+          <div class="field"><label for="comment">Commentaire sur le bilan</label><textarea id="comment" maxlength="4000"></textarea></div>
+        </section>
+        <section class="extra-section"><h2>Suivi après le lancement</h2>
+          <div class="followup-grid"><div class="field"><label for="date">Date du suivi</label><input id="date" type="date"></div><div class="field"><label for="project">Projet concerné</label><input id="project" maxlength="250"></div></div>
+          <label for="unexpected">Observations et imprévus après le lancement</label><textarea id="unexpected" maxlength="4000"></textarea>
+        </section>
+        <section class="extra-section" id="sharedMessage"><label for="clientMessage">Message visible par le client</label><textarea id="clientMessage" maxlength="4000" placeholder="Information à partager dans son espace client"></textarea><p>Le bilan et les observations de suivi restent réservés à l’équipe commerciale.</p></section>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Enregistrer le bilan et le suivi</button><span id="saveStatus" role="status"></span></div>
+      </form>
+    </div>
+    <p id="status" role="status">Chargement…</p>
+  </div></main>
+</body>
+</html>

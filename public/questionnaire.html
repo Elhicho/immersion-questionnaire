@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="QJB Immersion — questionnaire de juste besoin pour votre projet immersif.">
+  <title>Questionnaire · QJB Immersion</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logos"><img class="immersion-logo" src="./logo-immersion.svg" alt="Immersion"><span class="logo-divider" aria-hidden="true"></span><img class="ensam-logo" src="./logo-arts-et-metiers.png" alt="Arts et Métiers"></div>
+    <nav class="commercial-nav">
+      <a class="nav-btn nav-calc" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+      <details class="client-menu"><summary class="nav-btn">Espace client</summary><div class="client-menu-items"><a href="./client.html">Mes projets</a><button type="button" id="logoutNavBtn">Se déconnecter</button></div></details>
+      <a class="nav-btn" href="./commercial.html">Espace commercial</a>
+    </nav>
+  </header>
+  <main>
+    <section id="formView"><div class="panel">
+      <div class="form-head"><div><div class="eyebrow">Questionnaire de juste besoin</div><h2 id="formTitle">Parlons de votre projet</h2><p id="formSubtitle">Quelques informations pour bien préparer votre échange.</p></div><span class="step-pill" id="stepPill">Étape 1 sur 2</span></div>
+      <form id="clientForm" novalidate>
+        <div id="projectStep">
+          <div class="grid">
+            <div class="field"><label for="project">Nom du projet</label><input id="project" maxlength="250" name="project" required placeholder="Ex. : salle immersive du campus"></div>
+            <div class="field"><label for="company">Entreprise / organisation</label><input id="company" maxlength="250" name="company" required placeholder="Nom de votre organisation"></div>
+            <div class="field"><label for="contact">Votre nom</label><input id="contact" maxlength="250" name="contact" required placeholder="Prénom et nom"></div>
+          </div>
+          <div class="form-actions"><a class="btn btn-light" href="./index.html">← Accueil</a><button class="btn btn-primary" id="continueButton" type="button">Continuer vers les questions →</button></div>
+        </div>
+        <div id="questionsStep" class="hidden">
+          <div class="hint" id="progressText">0 / 10 réponses</div>
+          <div class="progress-line"><span id="progressBar"></span></div>
+          <div id="questions"></div>
+          <div class="extra-section"><label for="constraints">Contraintes à respecter : sécurité, budget, délai, conditions du site.</label><textarea maxlength="4000" id="constraints" name="constraints" required placeholder="Indiquez les contraintes à prendre en compte, ou précisez qu’aucune n’est identifiée."></textarea></div>
+          <div class="extra-section"><h3>Votre vision d’une solution bien dimensionnée</h3><p>Cette question est importante pour nous aider à comprendre vos critères de réussite.</p><label for="sizingCriteria">Selon vous, qu’est-ce qui ferait que la solution est bien dimensionnée ?</label><textarea maxlength="4000" id="sizingCriteria" name="sizingCriteria" required placeholder="Ex. : répondre aux usages sans suréquiper, être simple à utiliser et évoluer avec nos besoins…"></textarea></div>
+          <label class="consent"><input id="consent" type="checkbox" required><span>J’accepte que mes réponses soient enregistrées dans mon dossier et consultées par l’équipe commerciale d’Immersion pour le suivi de mon projet.</span></label>
+          <div class="form-actions"><button class="btn btn-light" id="backToProject" type="button">← Modifier mes informations</button><button class="btn btn-primary" id="submitButton" type="submit">Enregistrer mes réponses</button></div>
+          <p id="sendStatus" role="status"></p>
+        </div>
+      </form>
+      <div id="successMessage" class="hidden">
+        <h2>Merci, vos réponses sont enregistrées ✓</h2>
+        <p class="section-sub">Votre demande a été transmise à l’équipe commerciale. Vous pouvez suivre son avancement dans votre espace client.</p>
+        <div class="success-actions">
+          <a class="btn btn-primary" href="./client.html">Voir l’avancement de mon projet</a>
+          <a class="btn btn-light" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Passer au calculateur carbone ↗</a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer>Projet SGSE · Immersion × Arts et Métiers</footer>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      if (!window.qjbApi.getClientSession()) {
+        location.replace('./compte.html?mode=inscription&projet=1');
+        return;
+      }
+
+      document.getElementById('logoutNavBtn').addEventListener('click', async () => {
+        try { await window.qjbApi.call('client_logout', {}, 'client'); } catch {}
+        window.qjbApi.clearClientSession();
+        location.replace('./compte.html?mode=connexion');
+      });
+
+      const questions = [
+        ['Usage principal', 'À quoi servira principalement l’installation ?', 'Formation, revue de projet, recherche, démonstration…'],
+        ['Utilisateurs', 'Qui utilisera la solution, et combien de personnes en même temps ?', 'Indique le nombre habituel et le maximum si tu le connais.'],
+        ['Niveau de détail', 'Quelle précision d’image est réellement nécessaire ?', 'Lire un plan, voir un détail fin, créer une ambiance…'],
+        ['Conditions de la salle', 'Quelles sont les conditions du lieu ?', 'Dimensions, lumière ambiante, électricité disponible, sécurité…'],
+        ['Disponibilité', 'Combien d’heures par semaine et pendant combien d’années ?', 'Une estimation suffit si les chiffres ne sont pas encore connus.'],
+        ['Intensité d’usage', 'L’usage sera-t-il continu ou ponctuel ? Y aura-t-il des pics ?', 'Décris le rythme d’utilisation si tu le connais.'],
+        ['Matériel existant', 'Quel matériel est déjà en place et pourrait être réutilisé ?', 'Marque, modèle, quantité et état si connus.'],
+        ['Compatibilité', 'Quels logiciels, formats ou équipements doivent fonctionner ?', 'Stations, cartes graphiques, logiciels, interfaces…'],
+        ['Maintenance', 'Qui assurera la maintenance ? Quel délai de dépannage est acceptable ?', 'Indique les exigences ou préférences connues.'],
+        ['Alternative', 'Une solution plus légère pourrait-elle rendre le même service ?', 'Moins d’équipements, évolution par étapes, location…']
+      ];
+
+      const $ = id => document.getElementById(id), form = $('clientForm'), projectStep = $('projectStep'), questionsStep = $('questionsStep');
+
+      function updateProgress() {
+        const done = questions.filter((_, i) => form.elements[`answer${i + 1}`].value.trim() && form.elements[`priority${i + 1}`].value).length;
+        $('progressText').textContent = `${done} / 10 réponses`;
+        $('progressBar').style.width = `${done * 10}%`;
+      }
+
+      function validField(field) {
+        if (!field.value.trim()) { field.focus(); field.reportValidity(); return false; }
+        return true;
+      }
+
+      $('questions').innerHTML = questions.map((q, i) => `<div class="question"><div class="qnum">${i + 1}</div><div><div class="qtitle">${q[0]}</div><div class="qprompt">${q[1]}<br><span class="hint">${q[2]}</span></div><div class="qrow"><input name="answer${i + 1}" maxlength="4000" required placeholder="Votre réponse" aria-label="Réponse ${i + 1}"><select name="priority${i + 1}" required aria-label="Importance ${i + 1}"><option value="">Importance…</option><option>Indispensable</option><option>Souhaitable</option><option>Non nécessaire</option></select></div></div></div>`).join('');
+
+      $('continueButton').addEventListener('click', () => {
+        for (const id of ['project', 'company', 'contact']) if (!validField($(id))) return;
+        projectStep.classList.add('hidden');
+        questionsStep.classList.remove('hidden');
+        $('formTitle').textContent = 'Votre usage, en 10 questions';
+        $('formSubtitle').textContent = 'Répondez selon les informations dont vous disposez.';
+        $('stepPill').textContent = 'Étape 2 sur 2';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('backToProject').addEventListener('click', () => {
+        questionsStep.classList.add('hidden');
+        projectStep.classList.remove('hidden');
+        $('formTitle').textContent = 'Parlons de votre projet';
+        $('formSubtitle').textContent = 'Quelques informations pour bien préparer votre échange.';
+        $('stepPill').textContent = 'Étape 1 sur 2';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('questions').addEventListener('input', updateProgress);
+      $('questions').addEventListener('change', updateProgress);
+
+      const submissionId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        for (let i = 1; i <= questions.length; i++) {
+          for (const field of [form.elements[`answer${i}`], form.elements[`priority${i}`]]) {
+            if (!field.value.trim()) { field.focus(); field.reportValidity(); return; }
+          }
+        }
+        if (!validField($('constraints')) || !validField($('sizingCriteria'))) return;
+        if (!$('consent').checked) { $('consent').focus(); $('consent').reportValidity(); return; }
+
+        const field = name => form.elements[name].value.trim();
+        const response = {
+          id: submissionId,
+          date: new Date().toLocaleString('fr-FR'),
+          project: field('project'),
+          company: field('company'),
+          contact: field('contact'),
+          consent: true,
+          constraints: field('constraints'),
+          sizingCriteria: field('sizingCriteria'),
+          answers: questions.map((question, index) => ({
+            title: question[0],
+            answer: field('answer' + (index + 1)),
+            priority: field('priority' + (index + 1))
+          }))
+        };
+
+        const button = $('submitButton');
+        button.disabled = true;
+        $('sendStatus').textContent = 'Enregistrement…';
+        try {
+          await window.qjbApi.call('submit_project', response, 'client');
+          form.classList.add('hidden');
+          $('successMessage').classList.remove('hidden');
+          window.scrollTo(0, 0);
+        } catch (error) {
+          if (error.status === 401) {
+            window.qjbApi.clearClientSession();
+          }
+          $('sendStatus').textContent = error.message || 'Impossible d’enregistrer votre demande.';
+          const login = document.createElement('a');
+          login.href = './compte.html?mode=connexion&projet=1';
+          login.target = '_blank';
+          login.rel = 'noopener';
+          login.textContent = ' Se reconnecter dans un autre onglet';
+          $('sendStatus').append(login);
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

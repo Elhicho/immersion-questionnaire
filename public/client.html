@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mes projets · QJB Immersion</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./api.js"></script>
+  <script defer src="./client.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logos"><img class="immersion-logo" src="./logo-immersion.svg" alt="Immersion"><span class="logo-divider"></span><img class="ensam-logo" src="./logo-arts-et-metiers.png" alt="Arts et Métiers"></div>
+    <nav class="commercial-nav">
+      <a class="nav-btn nav-calc" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+      <a class="nav-btn" href="./index.html">Accueil</a>
+      <button class="nav-btn" id="logoutButton" type="button">Se déconnecter</button>
+    </nav>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="form-head">
+        <div><p class="eyebrow">Espace client</p><h1 style="font-size:2rem">Mes projets</h1><p id="account"></p></div>
+        <a class="btn btn-primary" href="./questionnaire.html">Présenter un projet</a>
+      </div>
+      <p id="info" role="status">Chargement…</p>
+      <div id="projects"></div>
+    </section>
+  </main>
+</body>
+</html>

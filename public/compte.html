@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Espace client · QJB Immersion</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logos"><img class="immersion-logo" src="./logo-immersion.svg" alt="Immersion"><span class="logo-divider"></span><img class="ensam-logo" src="./logo-arts-et-metiers.png" alt="Arts et Métiers"></div>
+    <nav class="commercial-nav">
+      <a class="nav-btn nav-calc" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+      <a class="nav-btn" href="./index.html">Accueil</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel login-panel">
+      <h1 id="pageTitle">Connexion à mon espace client</h1>
+      <p class="hint" id="registerHint" hidden>Votre adresse e-mail sert d’identifiant. Choisissez un mot de passe de 12 caractères minimum.</p>
+      <p role="alert" class="notice" id="errorBox" hidden></p>
+      <form id="accountForm">
+        <div class="field"><label for="username">Adresse e-mail</label><input id="username" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+        <div class="field"><label for="password">Mot de passe</label><input type="password" id="password" name="password" autocomplete="current-password" minlength="12" maxlength="128" required></div>
+        <button class="btn btn-primary" id="submitBtn" type="submit">Se connecter</button>
+      </form>
+      <p><a class="btn btn-light" id="swapLink" href="./compte.html?mode=inscription">Créer un compte client</a></p>
+    </section>
+  </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      const params = new URLSearchParams(location.search);
+      const isRegister = params.get('mode') === 'inscription';
+      const isProject = params.get('projet') === '1';
+      const destination = isProject ? './questionnaire.html' : './client.html';
+      const query = isProject ? '&projet=1' : '';
+
+      if (window.qjbApi.getClientSession()) {
+        location.replace(destination);
+        return;
+      }
+
+      const title = isRegister ? 'Créer mon compte client' : 'Connexion à mon espace client';
+      document.title = title + ' · QJB Immersion';
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('registerHint').hidden = !isRegister;
+      document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
+      document.getElementById('submitBtn').textContent = isRegister ? 'Créer mon compte' : 'Se connecter';
+      const swap = document.getElementById('swapLink');
+      swap.href = './compte.html?mode=' + (isRegister ? 'connexion' : 'inscription') + query;
+      swap.textContent = isRegister ? 'J’ai déjà un compte' : 'Créer un compte client';
+
+      document.getElementById('accountForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const email = document.getElementById('username').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        const errBox = document.getElementById('errorBox');
+        const btn = document.getElementById('submitBtn');
+        errBox.hidden = true;
+        errBox.textContent = '';
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 128) {
+          errBox.textContent = isRegister
+            ? 'Saisissez une adresse e-mail valide et un mot de passe de 12 caractères minimum.'
+            : 'Adresse e-mail ou mot de passe incorrect.';
+          errBox.hidden = false;
+          return;
+        }
+
+        const original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = isRegister ? 'Création…' : 'Connexion…';
+        try {
+          const res = await window.qjbApi.call(isRegister ? 'client_register' : 'client_login', { email, password });
+          window.qjbApi.setClientSession(res.token, res.email);
+          location.replace(destination);
+        } catch (error) {
+          errBox.textContent = error.message || 'Impossible de valider votre compte.';
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

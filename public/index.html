@@ -6,206 +6,98 @@
   <meta name="theme-color" content="#10172b">
   <meta name="description" content="QJB Immersion — questionnaire de juste besoin pour votre projet immersif, avec accès direct au calculateur Carbon Studio.">
   <title>QJB — Concevoir au plus juste</title>
-  <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#090e1b;--surface:#131c2d;--surface2:#1b2940;--text:#f4f6fa;--muted:#adb6c7;--line:#ffffff24;--orange:#f28a2e;--blue:#223b68}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 75% 0%,#456da333,transparent 38%),var(--bg);line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}
-    .topbar{position:sticky;top:0;z-index:5;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(14px,5vw,70px);background:#090e1bf0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.logos{display:flex;align-items:center;gap:14px}.logos img{display:block;object-fit:contain}.immersion-logo{width:150px;height:48px}.logo-divider{width:1px;height:34px;background:#ffffff45}.ensam-logo{width:130px;height:48px;padding:4px 8px;background:#fff;border-radius:6px}
-    .nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-    .btn,.nav-btn{border:1px solid transparent;border-radius:999px;padding:11px 17px;font-weight:800;transition:transform .2s,background .2s}.btn:hover,.nav-btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px}.btn-primary{background:var(--orange);color:white}.btn-primary:hover{background:#d97620}.btn-light,.nav-btn{background:#ffffff10;color:white;border-color:#ffffff30}.nav-btn{font-size:13px}.nav-calc{border-color:#f28a2e88;background:#f28a2e1f;color:#ffd8b5;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.nav-calc:hover{background:#f28a2e33}
-    main{max-width:1220px;margin:auto;padding:28px 22px 65px}.hero{min-height:480px;padding:clamp(34px,7vw,80px);display:flex;align-items:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 82% 25%,#f28a2e55,transparent 27%),radial-gradient(ellipse at 90% 90%,#456da355,transparent 38%),linear-gradient(120deg,#10172b,#1b2c4a);box-shadow:0 25px 80px #0006}.hero:after{content:"";position:absolute;width:330px;height:330px;right:-90px;bottom:-180px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 38px #ffffff0c,0 0 0 78px #ffffff09;animation:orbit 18s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}.hero-content{max-width:720px;position:relative;z-index:1;animation:appear .7s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:#ffb47c;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900}h1{font-size:clamp(40px,6vw,70px);line-height:1.03;letter-spacing:-.04em;margin:15px 0}.hero p{max-width:660px;color:#dce4ef;font-size:17px}.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:24px}.hero-note,.hint{color:var(--muted);font-size:12px}
-    .calc-banner{margin:24px 0 0;padding:24px clamp(20px,4vw,34px);border:1px solid #f28a2e55;border-radius:20px;background:radial-gradient(ellipse at 92% 50%,#f28a2e26,transparent 45%),linear-gradient(125deg,#131e33,#182942);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 16px 40px #0004}.calc-banner-copy{max-width:720px}.calc-banner-copy h2{margin:6px 0 8px;font-size:clamp(21px,2.5vw,27px)}.calc-banner-copy p:not(.eyebrow){margin:0;color:#dce4ef;font-size:14px}
-    .slide-section{margin:42px 0 26px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:14px}h2{font-size:clamp(23px,3vw,31px);margin:0 0 10px}.section-sub{color:var(--muted);margin:0 0 16px}.slide-controls{display:flex;gap:8px;padding-bottom:10px}.round-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:white;font-size:19px}.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transition:opacity .2s,transform .2s}.slides.changing{opacity:.35;transform:translateY(4px)}.slide{min-height:220px;padding:24px;border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#223b68,#172844);box-shadow:0 14px 34px #0004;transition:transform .2s}.slide:nth-child(2){background:linear-gradient(145deg,#24644e,#16372f)}.slide:nth-child(3){background:linear-gradient(145deg,#9b5a31,#603620)}.slide:hover{transform:translateY(-4px)}.slide:after{content:"";position:absolute;width:140px;height:140px;right:-48px;bottom:-74px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 22px #ffffff0d}.slide-number{font-size:12px;letter-spacing:.1em;color:#ffffffaa;font-weight:900}.slide h3{font-size:22px;margin:13px 0 7px}.slide p{font-size:14px;color:#ffffffdc;margin:0;max-width:320px}.slide-dots{display:flex;justify-content:center;gap:7px;margin:14px}.dot{width:8px;height:8px;padding:0;border:0;border-radius:9px;background:#68748a}.dot.active{width:22px;background:var(--orange)}.quick-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.fact,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px}.fact{padding:17px}.fact strong{display:block}.fact span{font-size:13px;color:var(--muted)}
-    .panel{padding:clamp(20px,4vw,36px);box-shadow:0 18px 48px #0004}.hidden{display:none!important}.form-head{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:22px}.form-head p{margin:0;color:var(--muted);font-size:14px}.step-pill{white-space:nowrap;padding:7px 11px;border-radius:99px;background:#f28a2e22;color:#ffc18d;font-size:12px;font-weight:850}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:16px}label{display:block;margin-bottom:6px;font-size:13px;font-weight:800}input,select,textarea{width:100%;padding:12px;border:1px solid #39465c;border-radius:10px;background:#f7f8fb;color:#1d2738;outline:none}input:focus,select:focus,textarea:focus{border-color:#7195cb;box-shadow:0 0 0 3px #7195cb2b}textarea{min-height:100px;resize:vertical}.progress-line{height:7px;background:#26344c;border-radius:8px;overflow:hidden;margin:8px 0 16px}.progress-line span{display:block;height:100%;background:var(--orange);transition:width .2s}.question{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.qnum{width:30px;height:30px;display:grid;place-items:center;background:#29374f;border-radius:9px;font-weight:900}.qtitle{font-weight:850;margin-bottom:3px}.qprompt{color:var(--muted);font-size:13px;margin-bottom:9px}.qrow{display:grid;grid-template-columns:1fr 190px;gap:9px}.form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.success-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.consent{display:flex;align-items:start;gap:9px;color:var(--muted);font-size:12px;margin-top:14px}.consent input{width:auto;margin-top:4px}
-    .extra-section{margin-top:27px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#ffffff06}.extra-section h3{margin:0 0 6px;font-size:19px}.extra-section>p{margin:0 0 14px;color:var(--muted);font-size:13px}.table-wrap{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ffffff2a;padding:9px;text-align:left;vertical-align:middle}th{background:#29374f;color:#fff}td input,td select{min-width:120px}.followup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{padding:12px 14px;border:1px solid #f28a2e55;border-radius:11px;background:#f28a2e12;color:#f5c69f;font-size:13px;margin:12px 0}.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#050810d9}.modal-card{width:min(420px,100%);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.modal-card p{color:var(--muted);font-size:13px}.modal-actions{display:flex;justify-content:end;gap:9px;margin-top:14px}.table-wrap{overflow-x:auto}.response-card{padding:16px;margin:14px 0;background:#ffffff08;border:1px solid var(--line);border-radius:14px}.response-card h3{margin:0 0 6px}.response-card p{margin:7px 0}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#29374f;font-size:11px}.empty{text-align:center;color:var(--muted);padding:24px}footer{text-align:center;padding:24px;color:#8792a6;font-size:12px}
-    @media(max-width:760px){.slides{grid-template-columns:1fr}.slide{min-height:175px}.quick-facts{grid-template-columns:1fr}.immersion-logo{width:115px}.ensam-logo{width:95px}}
-    @media(max-width:560px){.topbar{padding:9px 10px}.logos{gap:8px}.immersion-logo{width:86px;height:38px}.ensam-logo{width:68px;height:38px;padding:3px}.logo-divider{height:26px}.nav-actions{gap:6px}.nav-btn{padding:8px 10px;font-size:10px}main{padding:16px 12px 40px}.hero{min-height:370px;border-radius:18px}.calc-banner .btn,.success-actions .btn{width:100%;justify-content:center}.grid,.qrow,.followup-grid{grid-template-columns:1fr}.form-head{flex-direction:column}.form-actions{align-items:stretch;flex-direction:column-reverse}.form-actions .btn{width:100%;justify-content:center}.extra-section{padding:14px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./api.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="logos"><img class="immersion-logo" src="logo-immersion.svg" alt="Immersion"><span class="logo-divider" aria-hidden="true"></span><img class="ensam-logo" src="logo-ensam.jpg" alt="Arts et Métiers"></div>
-    <div class="nav-actions">
-      <a class="nav-btn nav-calc" id="topCalcLink" href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
-      <button class="nav-btn" id="teamButton" type="button">Espace commerciaux</button>
-    </div>
+    <div class="logos"><img class="immersion-logo" src="./logo-immersion.svg" alt="Immersion"><span class="logo-divider" aria-hidden="true"></span><img class="ensam-logo" src="./logo-arts-et-metiers.png" alt="Arts et Métiers"></div>
+    <nav class="commercial-nav">
+      <a class="nav-btn nav-calc" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+      <span id="clientNavSlot"><a class="nav-btn" href="./client.html">Espace client</a></span>
+      <a class="nav-btn" href="./commercial.html">Espace commercial</a>
+    </nav>
   </header>
   <main>
     <section id="homeView">
-      <div class="hero"><div class="hero-content"><div class="eyebrow">Immersion × Arts et Métiers · Projet étudiant</div><h1>La technologie<br>au service du juste besoin.</h1><p>Un échange guidé pour comprendre votre usage, votre environnement et les équipements réellement utiles à votre projet.</p><div class="hero-actions"><button class="btn btn-primary" id="startButton" type="button">Présenter mon projet →</button><a class="btn btn-light btn-link" id="heroCalcLink" href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a><span class="hero-note">Sans compte · Environ 20 minutes</span></div></div></div>
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Immersion × Arts et Métiers · Projet SGSE</div>
+          <h1>La technologie<br>au service du juste besoin.</h1>
+          <p>Un échange guidé pour comprendre votre usage, votre environnement et les équipements réellement utiles à votre projet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./questionnaire.html">Présenter mon projet</a>
+            <a class="btn btn-light" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Calculateur carbone ↗</a>
+            <span class="hero-note">Environ 20 minutes</span>
+          </div>
+        </div>
+      </div>
+
       <section class="calc-banner" aria-label="Accès au calculateur carbone">
         <div class="calc-banner-copy">
           <div class="eyebrow">Outil complémentaire · Carbon Studio</div>
           <h2>Passer au calculateur carbone</h2>
           <p>Estimez l’empreinte carbone de votre configuration matérielle (fabrication, usage électrique et livraison) directement sur Carbon Studio, avant ou après le questionnaire.</p>
         </div>
-        <a class="btn btn-primary" id="cardCalcLink" href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Ouvrir Carbon Studio →</a>
+        <a class="btn btn-primary" data-calc-link href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Ouvrir Carbon Studio →</a>
       </section>
-      <section class="slide-section" aria-label="Présentation d'Immersion"><div class="section-top"><div><h2>Imaginer, visualiser, collaborer</h2><p class="section-sub">Découvrez les univers de solutions évoqués dans votre projet.</p></div><div class="slide-controls"><button class="round-btn" id="prevSlide" type="button" aria-label="Diapositive précédente">‹</button><button class="round-btn" id="nextSlide" type="button" aria-label="Diapositive suivante">›</button></div></div><div class="slides" id="slides"></div><div class="slide-dots" id="slideDots"></div></section>
-      <div class="quick-facts"><div class="fact"><strong>Partir de l’usage</strong><span>Votre besoin guide les choix de configuration.</span></div><div class="fact"><strong>Valoriser l’existant</strong><span>Le matériel déjà disponible est pris en compte.</span></div><div class="fact"><strong>Co-construire</strong><span>Vos réponses aident l’équipe à préparer l’échange.</span></div></div>
-    </section>
-    <section id="formView" class="hidden"><div class="panel">
-      <div class="form-head"><div><div class="eyebrow">Questionnaire de juste besoin</div><h2 id="formTitle">Parlons de votre projet</h2><p id="formSubtitle">Quelques informations pour bien préparer votre échange.</p></div><span class="step-pill" id="stepPill">Étape 1 sur 2</span></div>
-      <form id="clientForm" novalidate>
-        <div id="projectStep"><div class="grid"><div class="field"><label for="project">Nom du projet</label><input id="project" name="project" required placeholder="Ex. : salle immersive du campus"></div><div class="field"><label for="company">Entreprise / organisation</label><input id="company" name="company" required placeholder="Nom de votre organisation"></div><div class="field"><label for="contact">Votre nom</label><input id="contact" name="contact" required placeholder="Prénom et nom"></div><div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" required placeholder="vous@entreprise.fr"></div></div><div class="form-actions"><button class="btn btn-light" id="backHome" type="button">← Accueil</button><button class="btn btn-primary" id="continueButton" type="button">Continuer vers les questions →</button></div></div>
-        <div id="questionsStep" class="hidden"><div class="hint" id="progressText">0 / 10 réponses</div><div class="progress-line"><span id="progressBar"></span></div><div id="questions"></div>
-          <div class="extra-section"><h3>Votre vision d’une solution bien dimensionnée</h3><p>Cette question est importante pour nous aider à comprendre vos critères de réussite.</p><label for="sizingCriteria">Selon vous, qu’est-ce qui ferait que la solution est bien dimensionnée ?</label><textarea id="sizingCriteria" name="sizingCriteria" required placeholder="Ex. : répondre aux usages sans suréquiper, être simple à utiliser et évoluer avec nos besoins…"></textarea></div>
-          <div class="extra-section"><h3>Bilan des équipements</h3><p>Pour chaque équipement à réévaluer, indiquez la question du questionnaire concernée et votre choix. Ces lignes sont facultatives.</p><div class="table-wrap"><table><thead><tr><th>Équipement</th><th>Question n°</th><th>Garder / réduire / supprimer</th></tr></thead><tbody id="bilanRows"></tbody></table></div></div>
-          <div class="extra-section"><h3>Suivi après le lancement</h3><p>Après le lancement du projet, notez ce qui n’avait pas été prévu afin d’améliorer le questionnaire. Cette partie peut être remplie plus tard.</p><div class="followup-grid"><div><label for="followupDate">Date</label><input id="followupDate" name="followupDate" type="date"></div><div><label for="followupProject">Projet concerné</label><input id="followupProject" name="followupProject" placeholder="Nom du projet"></div></div><div class="field" style="margin-top:12px"><label for="unexpected">Ce qui n’avait pas été prévu</label><textarea id="unexpected" name="unexpected" placeholder="Élément découvert après le lancement, besoin oublié, contrainte nouvelle…"></textarea></div></div>
-          <label class="consent"><input id="consent" type="checkbox" required><span>J’accepte que mes réponses soient transmises à l’équipe Immersion pour le suivi de mon projet.</span></label>
-          <div class="form-actions"><button class="btn btn-light" id="backToProject" type="button">← Modifier mes informations</button><button class="btn btn-primary" id="submitButton" type="submit">Envoyer mes réponses →</button></div>
-        </div>
-      </form>
-      <div id="successMessage" class="hidden"><h2>Merci, vos réponses sont enregistrées ✓</h2><p class="section-sub">L’équipe pourra s’appuyer sur ces informations pour préparer la suite de votre projet.</p><p class="hint" id="syncStatus"></p><div class="success-actions"><button class="btn btn-primary" id="finishButton" type="button">Terminer</button><a class="btn btn-light" id="successCalcLink" href="https://elhicho.github.io/immersion-carbon-studio-site/" target="_blank" rel="noopener">Passer au calculateur carbone ↗</a></div></div>
-    </div></section>
-    <section id="teamView" class="hidden"><div class="panel"><div class="form-head"><div><div class="eyebrow">Espace équipe</div><h2>Réponses des clients</h2></div><button class="btn btn-light" id="teamBack" type="button">← Retour au site</button></div><div class="notice"><strong>Synchronisation active :</strong> les réponses envoyées sont transmises vers le Google Sheet de l’équipe et conservées en copie locale dans ce navigateur.</div><div id="responses"></div></div></section>
-  </main>
-  <div class="modal hidden" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h2 id="modalTitle">Accès commerciaux</h2><p>Entre le code de démonstration pour ouvrir le tableau des réponses.</p><label for="accessCode">Code d’accès</label><input id="accessCode" type="password" placeholder="Code équipe"><div class="modal-actions"><button class="btn btn-light" id="cancelAccess" type="button">Annuler</button><button class="btn btn-primary" id="confirmAccess" type="button">Accéder</button></div><p id="accessError" class="hidden" style="color:#ff9a8a">Code incorrect. Réessaie.</p></div></div>
-  <footer>Prototype étudiant · Immersion × Arts et Métiers</footer>
-  <script>
-    (()=>{
-      'use strict';
-      const TEAM_CODE='IMMERSION2026';
-      const DEFAULT_CALC_URL='https://elhicho.github.io/immersion-carbon-studio-site/';
-      let siteConfig={sheetsEndpoint:'',calculatorUrl:DEFAULT_CALC_URL};
-      const questions=[
-        ['Usage principal','À quoi servira principalement l’installation ?','Formation, revue de projet, recherche, démonstration…'],
-        ['Utilisateurs','Qui utilisera la solution, et combien de personnes en même temps ?','Indique le nombre habituel et le maximum si tu le connais.'],
-        ['Niveau de détail','Quelle précision d’image est réellement nécessaire ?','Lire un plan, voir un détail fin, créer une ambiance…'],
-        ['Conditions de la salle','Quelles sont les conditions du lieu ?','Dimensions, lumière ambiante, électricité disponible, sécurité…'],
-        ['Disponibilité','Combien d’heures par semaine et pendant combien d’années ?','Une estimation suffit si les chiffres ne sont pas encore connus.'],
-        ['Intensité d’usage','L’usage sera-t-il continu ou ponctuel ? Y aura-t-il des pics ?','Décris le rythme d’utilisation si tu le connais.'],
-        ['Matériel existant','Quel matériel est déjà en place et pourrait être réutilisé ?','Marque, modèle, quantité et état si connus.'],
-        ['Compatibilité','Quels logiciels, formats ou équipements doivent fonctionner ?','Stations, cartes graphiques, logiciels, interfaces…'],
-        ['Maintenance','Qui assurera la maintenance ? Quel délai de dépannage est acceptable ?','Indique les exigences ou préférences connues.'],
-        ['Alternative','Une solution plus légère pourrait-elle rendre le même service ?','Moins d’équipements, évolution par étapes, location…']
-      ];
-      const slides=[
-        {n:'01 / IMMERSION',title:'Des expériences immersives',text:'Des environnements conçus pour visualiser, explorer et partager des projets en trois dimensions.'},
-        {n:'02 / SOLUTIONS ÉVOQUÉES',title:'Projection, LED, casques',text:'Des familles d’équipements à considérer selon l’usage, le lieu et le niveau de détail attendu.'},
-        {n:'03 / CONFIGURATION',title:'Une solution adaptée',text:'Le questionnaire prend en compte les utilisateurs, la compatibilité et le matériel existant.'},
-        {n:'04 / CONCEPTION',title:'Collaborer autrement',text:'Des outils de visualisation pour accompagner les échanges, les revues de projet et la formation.'}
-      ];
-      const $=id=>document.getElementById(id), home=$('homeView'),formView=$('formView'),teamView=$('teamView'),form=$('clientForm'),projectStep=$('projectStep'),questionsStep=$('questionsStep'),modal=$('accessModal'),submitButton=$('submitButton'),syncStatus=$('syncStatus');
-      let slideIndex=0;
 
-      function applyCalculatorUrl(url){
-        const target=(typeof url==='string'&&/^https:\/\//.test(url.trim()))?url.trim():DEFAULT_CALC_URL;
-        ['topCalcLink','heroCalcLink','cardCalcLink','successCalcLink'].forEach(id=>{
-          const el=$(id);
-          if(el) el.href=target;
-        });
+      <section class="slide-section" aria-label="Présentation d'Immersion">
+        <div class="section-top">
+          <div><h2>Imaginer, visualiser, collaborer</h2><p class="section-sub">Découvrez les univers de solutions évoqués dans votre projet.</p></div>
+          <div class="slide-controls"><button class="round-btn" id="prevSlide" type="button" aria-label="Diapositive précédente">‹</button><button class="round-btn" id="nextSlide" type="button" aria-label="Diapositive suivante">›</button></div>
+        </div>
+        <div class="slides" id="slides"></div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <div class="quick-facts">
+        <div class="fact"><strong>Partir de l’usage</strong><span>Votre besoin guide les choix de configuration.</span></div>
+        <div class="fact"><strong>Valoriser l’existant</strong><span>Le matériel déjà disponible est pris en compte.</span></div>
+        <div class="fact"><strong>Co-construire</strong><span>Vos réponses aident l’équipe à préparer l’échange.</span></div>
+      </div>
+    </section>
+  </main>
+  <footer>Projet SGSE · Immersion × Arts et Métiers</footer>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      if (window.qjbApi && window.qjbApi.getClientSession()) {
+        const slot = document.getElementById('clientNavSlot');
+        if (slot) {
+          slot.innerHTML = '<details class="client-menu"><summary class="nav-btn">Espace client</summary><div class="client-menu-items"><a href="./client.html">Mes projets</a><button type="button" id="clientLogoutNavBtn">Se déconnecter</button></div></details>';
+          document.getElementById('clientLogoutNavBtn').addEventListener('click', async () => {
+            try { await window.qjbApi.call('client_logout', {}, 'client'); } catch {}
+            window.qjbApi.clearClientSession();
+            location.reload();
+          });
+        }
       }
 
-      fetch('./config.json',{cache:'no-store'})
-        .then(r=>r.ok?r.json():null)
-        .then(cfg=>{
-          if(!cfg||typeof cfg!=='object') return;
-          const endpoint=typeof cfg.sheetsEndpoint==='string'?cfg.sheetsEndpoint.trim():'';
-          siteConfig={
-            sheetsEndpoint:/^https:\/\/script\.google(usercontent)?\.com\//.test(endpoint)?endpoint:'',
-            calculatorUrl:typeof cfg.calculatorUrl==='string'?cfg.calculatorUrl:DEFAULT_CALC_URL
-          };
-          applyCalculatorUrl(siteConfig.calculatorUrl);
-        })
-        .catch(()=>{});
+      const slides = [
+        { n: '01 / IMMERSION', title: 'Des expériences immersives', text: 'Des environnements conçus pour visualiser, explorer et partager des projets en trois dimensions.' },
+        { n: '02 / SOLUTIONS ÉVOQUÉES', title: 'Projection, LED, casques', text: 'Des familles d’équipements à considérer selon l’usage, le lieu et le niveau de détail attendu.' },
+        { n: '03 / CONFIGURATION', title: 'Une solution adaptée', text: 'Le questionnaire prend en compte les utilisateurs, la compatibilité et le matériel existant.' },
+        { n: '04 / CONCEPTION', title: 'Collaborer autrement', text: 'Des outils de visualisation pour accompagner les échanges, les revues de projet et la formation.' }
+      ];
+      const $ = id => document.getElementById(id);
+      let slideIndex = 0;
 
-      function renderSlides(){const shown=[0,1,2].map(offset=>slides[(slideIndex+offset)%slides.length]);$('slides').innerHTML=shown.map(s=>`<article class="slide"><div class="slide-number">${s.n}</div><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');$('slideDots').innerHTML=slides.map((_,i)=>`<button type="button" class="dot ${i===slideIndex?'active':''}" aria-label="Afficher la diapositive ${i+1}" data-index="${i}"></button>`).join('');$('slideDots').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{slideIndex=Number(b.dataset.index);renderSlides();}));}
-      function showView(view){[home,formView,teamView].forEach(el=>el.classList.add('hidden'));view.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-      function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
-      function updateProgress(){const done=questions.filter((_,i)=>form.elements[`answer${i+1}`].value.trim()&&form.elements[`priority${i+1}`].value).length;$('progressText').textContent=`${done} / 10 réponses`;$('progressBar').style.width=`${done*10}%`;}
-      function renderResponses(){let list=[];try{list=JSON.parse(localStorage.getItem('qjb-responses')||'[]');if(!Array.isArray(list))list=[];}catch(e){list=[];}const target=$('responses');if(!list.length){target.innerHTML='<div class="empty">Aucune réponse enregistrée sur ce navigateur.</div>';return;}target.innerHTML=list.map(item=>`<article class="response-card"><h3>${escapeHtml(item.project)}</h3><p><strong>Organisation :</strong> ${escapeHtml(item.company)} · <strong>Contact :</strong> ${escapeHtml(item.contact)} (${escapeHtml(item.email)}) · ${escapeHtml(item.date)}</p><details><summary>Voir le questionnaire, le bilan et le suivi</summary><p><strong>Critère de bon dimensionnement :</strong><br>${escapeHtml(item.sizingCriteria||'—')}</p><h4>Réponses au questionnaire</h4>${(item.answers||[]).map((a,i)=>`<p><strong>${i+1}. ${escapeHtml(a.title)}</strong> — <span class="tag">${escapeHtml(a.priority)}</span><br>${escapeHtml(a.answer)}</p>`).join('')}<p><strong>Contraintes :</strong> ${escapeHtml(item.constraints||'Aucune')}</p><h4>Bilan des équipements</h4>${item.bilan?.length?`<ul>${item.bilan.map(row=>`<li>${escapeHtml(row.equipment||'Équipement non précisé')} — question ${escapeHtml(row.question||'—')} — ${escapeHtml(row.action||'Action non choisie')}</li>`).join('')}</ul>`:'<p>Aucun élément de bilan renseigné.</p>'}<h4>Suivi après lancement</h4><p><strong>Date :</strong> ${escapeHtml(item.followup?.date||'—')} · <strong>Projet :</strong> ${escapeHtml(item.followup?.project||'—')}<br><strong>Ce qui n’avait pas été prévu :</strong> ${escapeHtml(item.followup?.unexpected||'Non renseigné')}</p></details></article>`).join('');}
-      function validField(field){if(!field.value.trim()){field.focus();field.reportValidity();return false;}if(field.type==='email'&&!field.validity.valid){field.focus();field.reportValidity();return false;}return true;}
-      function makeSubmissionId(){if(window.crypto&&typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID(); return String(Date.now())+'-'+Math.random().toString(16).slice(2);}
+      function renderSlides() {
+        const shown = [0, 1, 2].map(offset => slides[(slideIndex + offset) % slides.length]);
+        $('slides').innerHTML = shown.map(s => `<article class="slide"><div class="slide-number">${s.n}</div><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
+        $('slideDots').innerHTML = slides.map((_, i) => `<button type="button" class="dot ${i === slideIndex ? 'active' : ''}" aria-label="Afficher la diapositive ${i + 1}" data-index="${i}"></button>`).join('');
+        $('slideDots').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          slideIndex = Number(b.dataset.index);
+          renderSlides();
+        }));
+      }
 
-      renderSlides();window.setInterval(()=>{slideIndex=(slideIndex+1)%slides.length;renderSlides();},6500);
-      $('nextSlide').addEventListener('click',()=>{slideIndex=(slideIndex+1)%slides.length;renderSlides();});$('prevSlide').addEventListener('click',()=>{slideIndex=(slideIndex+slides.length-1)%slides.length;renderSlides();});
-      $('questions').innerHTML=questions.map((q,i)=>`<div class="question"><div class="qnum">${i+1}</div><div><div class="qtitle">${q[0]}</div><div class="qprompt">${q[1]}<br><span class="hint">${q[2]}</span></div><div class="qrow"><input name="answer${i+1}" required placeholder="Votre réponse" aria-label="Réponse ${i+1}"><select name="priority${i+1}" required aria-label="Importance ${i+1}"><option value="">Importance…</option><option>Indispensable</option><option>Souhaitable</option><option>Non nécessaire</option></select></div></div></div>`).join('');
-      $('bilanRows').innerHTML=Array.from({length:3},(_,i)=>`<tr><td><input name="bilanEquipment${i+1}" aria-label="Équipement ${i+1}" placeholder="Équipement"></td><td><select name="bilanQuestion${i+1}" aria-label="Question concernée ${i+1}"><option value="">—</option>${questions.map((_,n)=>`<option value="${n+1}">${n+1}</option>`).join('')}</select></td><td><select name="bilanAction${i+1}" aria-label="Action équipement ${i+1}"><option value="">Choisir…</option><option>Garder</option><option>Réduire</option><option>Supprimer</option></select></td></tr>`).join('');
-      $('startButton').addEventListener('click',()=>showView(formView));$('backHome').addEventListener('click',()=>showView(home));
-      $('continueButton').addEventListener('click',()=>{for(const id of ['project','company','contact','email'])if(!validField($(id)))return;projectStep.classList.add('hidden');questionsStep.classList.remove('hidden');$('formTitle').textContent='Votre usage, en 10 questions';$('formSubtitle').textContent='Répondez selon les informations dont vous disposez.';$('stepPill').textContent='Étape 2 sur 2';window.scrollTo({top:0,behavior:'smooth'});});
-      $('backToProject').addEventListener('click',()=>{questionsStep.classList.add('hidden');projectStep.classList.remove('hidden');$('formTitle').textContent='Parlons de votre projet';$('formSubtitle').textContent='Quelques informations pour bien préparer votre échange.';$('stepPill').textContent='Étape 1 sur 2';window.scrollTo({top:0,behavior:'smooth'});});
-      $('questions').addEventListener('input',updateProgress);$('questions').addEventListener('change',updateProgress);
-
-      form.addEventListener('submit',async event=>{
-        event.preventDefault();
-        for(let i=1;i<=questions.length;i++){
-          for(const field of [form.elements[`answer${i}`],form.elements[`priority${i}`]]){
-            if(!field.value.trim()){field.focus();field.reportValidity();return;}
-          }
-        }
-        if(!validField($('sizingCriteria')))return;
-        if(!$('consent').checked){$('consent').focus();$('consent').reportValidity();return;}
-
-        const bilan=Array.from({length:3},(_,i)=>({equipment:form.elements[`bilanEquipment${i+1}`].value.trim(),question:form.elements[`bilanQuestion${i+1}`].value,action:form.elements[`bilanAction${i+1}`].value})).filter(row=>row.equipment||row.question||row.action);
-        const response={
-          schemaVersion:'qjb-2.0',
-          submissionId:makeSubmissionId(),
-          id:Date.now(),
-          date:new Date().toLocaleString('fr-FR'),
-          project:form.elements.project.value.trim(),
-          company:form.elements.company.value.trim(),
-          contact:form.elements.contact.value.trim(),
-          email:form.elements.email.value.trim(),
-          constraints:(form.elements.constraints&&form.elements.constraints.value?form.elements.constraints.value.trim():''),
-          sizingCriteria:$('sizingCriteria').value.trim(),
-          answers:questions.map((q,i)=>({title:q[0],answer:form.elements[`answer${i+1}`].value.trim(),priority:form.elements[`priority${i+1}`].value})),
-          bilan,
-          followup:{date:$('followupDate').value,project:$('followupProject').value.trim(),unexpected:$('unexpected').value.trim()}
-        };
-
-        let localSaved=false;
-        try{
-          const stored=JSON.parse(localStorage.getItem('qjb-responses')||'[]');
-          if(!Array.isArray(stored))throw new Error('Données invalides');
-          stored.unshift(response);
-          localStorage.setItem('qjb-responses',JSON.stringify(stored));
-          localSaved=true;
-        }catch(error){}
-
-        let synced=false;
-        if(siteConfig.sheetsEndpoint){
-          const originalLabel=submitButton.textContent;
-          submitButton.disabled=true;
-          submitButton.textContent='Envoi en cours…';
-          try{
-            const res=await fetch(siteConfig.sheetsEndpoint,{
-              method:'POST',
-              headers:{'Content-Type':'text/plain;charset=utf-8'},
-              body:JSON.stringify(response),
-              redirect:'follow'
-            });
-            const data=await res.json();
-            synced=Boolean(res.ok&&data&&data.ok);
-          }catch(err){
-            synced=false;
-          }finally{
-            submitButton.disabled=false;
-            submitButton.textContent=originalLabel;
-          }
-        }
-
-        if(!localSaved&&!synced){
-          window.alert('Impossible d’enregistrer la réponse pour le moment.');
-          return;
-        }
-
-        syncStatus.textContent=synced
-          ?'Synchronisé avec le Google Sheet de l’équipe (et conservé dans ce navigateur).'
-          :'Enregistré dans ce navigateur (synchronisation Google Sheets indisponible pour le moment).';
-
-        form.classList.add('hidden');
-        $('successMessage').classList.remove('hidden');
-      });
-
-      $('finishButton').addEventListener('click',()=>window.location.reload());
-      $('teamButton').addEventListener('click',()=>{$('accessCode').value='';$('accessError').classList.add('hidden');modal.classList.remove('hidden');$('accessCode').focus();});
-      $('cancelAccess').addEventListener('click',()=>modal.classList.add('hidden'));
-      $('confirmAccess').addEventListener('click',()=>{if($('accessCode').value===TEAM_CODE){modal.classList.add('hidden');renderResponses();showView(teamView);}else{$('accessError').classList.remove('hidden');$('accessCode').focus();}});
-      $('accessCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('confirmAccess').click();if(e.key==='Escape')modal.classList.add('hidden');});
-      modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden');});
-      $('teamBack').addEventListener('click',()=>showView(home));
-    })();
+      renderSlides();
+      window.setInterval(() => { slideIndex = (slideIndex + 1) % slides.length; renderSlides(); }, 6500);
+      $('nextSlide').addEventListener('click', () => { slideIndex = (slideIndex + 1) % slides.length; renderSlides(); });
+      $('prevSlide').addEventListener('click', () => { slideIndex = (slideIndex + slides.length - 1) % slides.length; renderSlides(); });
+    });
   </script>
 </body>
 </html>
